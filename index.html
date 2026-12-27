@@ -156,6 +156,10 @@ button.loadrow{width:100%;text-align:left;background:none;border-left:none;borde
 .jump{display:inline-block;margin-bottom:4px;font-family:var(--display);font-weight:700;font-size:.85rem;letter-spacing:.05em;text-transform:uppercase;color:var(--iron);background:var(--iron-soft);padding:2px 8px;border-radius:6px}
 .jump.down{color:var(--muted);background:var(--sunk)}
 
+table.sched{border-collapse:collapse;width:100%;min-width:460px;font-size:.88rem;font-variant-numeric:tabular-nums}
+table.sched th{text-align:left;font-family:var(--display);font-weight:600;text-transform:uppercase;letter-spacing:.06em;font-size:.78rem;color:var(--muted);padding:6px 8px;border-bottom:1px solid var(--line)}
+table.sched td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+table.sched tr.now td{background:var(--moss-soft)}
 /* settings */
 .days{display:flex;gap:6px;flex-wrap:wrap}
 .days button{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-family:var(--display);font-weight:700}
@@ -199,23 +203,33 @@ const GEAR={
  BD_HOLD5:'5-second hold each rep',BD_DB:'5-second hold, 10 lb dumbbell in reaching hand',
  BAND:'Stretch band',BAND_CLOSE:'Band, hands closer together',BAND_DOUBLE:'Band doubled over',
  BAL_HOLD:'Hand on counter',BAL_FREE:'No hands',BAL_EYES:'Eyes closed, counter close by',BAL_PILLOW:'Standing on a pillow',
- HT_WALL:'Hand near the wall',HT_FREE:'No hands',HT_BACK:'Walking backward, hand near wall',HT_UP:'Eyes up at the ceiling, hand near wall'
+ HT_WALL:'Hand near the wall',HT_FREE:'No hands',HT_BACK:'Walking backward, hand near wall',HT_UP:'Eyes up at the ceiling, hand near wall',
+ KB44:'44 lb kettlebell (20 kg)',KB44G:'44 lb kettlebell held at chest',KB2_1518:'15 + 18 lb kettlebells, one in each hand (33 lb)',
+ SP_KNEE:'On your knees',SP_FULL:'On your feet',SP_LIFT:'On your feet, top leg raised'
 };
 
 const EX={
- squat:{name:'Goblet squat',works:'Legs, glutes',target:12,unit:'reps',loads:['BW','KB15','KB18','KB26','KB35','KB35P'],def:'KB15',cue:'Hold the bell at your chest. Sit back toward a chair until you lightly touch it, then stand tall. Keep your knees tracking over your toes.'},
- pushup:{name:'Incline push-up',works:'Chest, arms, shoulders',target:12,unit:'reps',harder:true,loads:['COUNTER','TABLE','CHAIR','KNEES','FLOOR'],def:'COUNTER',cue:'Hands a bit wider than your shoulders, body in one straight line. Lower your chest to the edge, then press away. Each level puts more of your body weight on your arms.'},
- row:{name:'One-arm row',works:'Back, biceps',target:12,unit:'reps',per:'side',loads:['DB10x1','KB15','KB18','KB26','KB35'],def:'DB10x1',cue:'One hand on a chair, back flat. Pull the weight toward your hip and squeeze your shoulder blade. Lower slowly.'},
- bridge:{name:'Glute bridge',works:'Glutes, low back',target:12,unit:'reps',loads:['BW','KB15','KB18','KB26','KB35'],def:'BW',cue:'Lie on your back, feet flat. Push through your heels to lift your hips until knees, hips and shoulders line up. Pause one second at the top. Rest a bell on your hips when you add weight.'},
+ squat:{name:'Goblet squat',works:'Legs, glutes',target:12,unit:'reps',loads:['BW','KB15','KB18','KB26','KB35','KB35P','KB44'],def:'KB15',cue:'Hold the bell at your chest. Sit back toward a chair until you lightly touch it, then stand tall. Keep your knees tracking over your toes. <strong>Phase 2:</strong> take a slow 3 seconds to lower, then stand up at normal speed.'},
+ pushup:{name:'Incline push-up',works:'Chest, arms, shoulders',target:12,unit:'reps',harder:true,loads:['COUNTER','TABLE','CHAIR','KNEES','FLOOR'],def:'COUNTER',cue:'Hands a bit wider than your shoulders, body in one straight line, elbows angled back about 45° (not flared straight out). Take about 3 seconds to lower your chest to the edge, then press away. Each level puts more of your body weight on your arms. Before your first set, do 5 easy reps one level easier. Stop the exercise for the day if you feel a sharp twinge.'},
+ row:{name:'One-arm row',works:'Back, biceps',target:12,unit:'reps',per:'side',loads:['DB10x1','KB15','KB18','KB26','KB35','KB44'],def:'DB10x1',cue:'One hand on a chair, back flat. Pull the weight toward your hip and squeeze your shoulder blade. Lower slowly.'},
+ bridge:{name:'Glute bridge',works:'Glutes, low back',target:12,unit:'reps',loads:['BW','KB15','KB18','KB26','KB35','KB44'],def:'BW',cue:'Lie on your back, feet flat. Push through your heels to lift your hips until knees, hips and shoulders line up. Pause one second at the top. Rest a bell on your hips when you add weight.'},
  deadbug:{name:'Dead bug',works:'Core',target:8,unit:'reps',per:'side',harder:true,loads:['BW','DBUG_STRAIGHT','DBUG_DB'],def:'BW',cue:'Lie on your back with your arms pointing straight up at the ceiling and your knees bent at 90° above your hips. Press your low back into the floor and keep it there the whole time.<br><br><strong>Bodyweight:</strong> Slowly lower your right arm back toward the floor behind your head while you lower your left leg (knee still bent) toward the floor. Stop just before they touch, bring them back, then do the other side.<br><br><strong>Straight-leg reach:</strong> Same as above, but straighten the leg as it lowers so your heel reaches out, a few inches off the floor. The arm still moves with it.<br><br><strong>Holding a 10 lb dumbbell:</strong> Hold one dumbbell in both hands straight above your chest and keep your arms still. Only your legs move: lower one leg, bring it back, then the other. Holding the weight up makes your core work harder.'},
  hang:{name:'Dead hang',works:'Grip, shoulders',unit:'sec',fixedSets:3,harder:true,loads:['FEET_ON','FEET_OFF','HANG_SHRUG'],def:'FEET_ON',cue:'Grip the bar shoulder-width apart and let your shoulders gently stretch. Keep your toes on the floor to take some weight until you can hold 30 seconds. Shrugs: without bending your arms, pull your shoulders down away from your ears, then let them rise.'},
  stepup:{name:'Step-up',works:'Legs, balance',target:10,unit:'reps',per:'leg',loads:['BW','KB15G','KB18G','DB10','KB26G','KB35G'],def:'DB10',cue:'Step onto the bottom stair with your whole foot. Push through that heel to stand up, then step down slowly. Hold the rail if you need it.'},
- rdl:{name:'Kettlebell Romanian deadlift',works:'Hamstrings, glutes',target:12,unit:'reps',loads:['KB15','KB18','KB26','KB35','KB35P'],def:'KB26',cue:'Hold the bell in both hands. Soften your knees, push your hips back and slide the bell down your thighs with a flat back. Stand up by squeezing your glutes.'},
+ rdl:{name:'Kettlebell Romanian deadlift',works:'Hamstrings, glutes',target:12,unit:'reps',loads:['KB15','KB18','KB26','KB35','KB35P','KB44'],def:'KB26',cue:'Hold the bell in both hands. Soften your knees, push your hips back and slide the bell down your thighs with a flat back. Stand up by squeezing your glutes.'},
  press:{name:'Seated overhead press',works:'Shoulders, arms',target:12,unit:'reps',loads:['DB10','KB15x1','KB18x1','KB18x1_SLOW','KB18x1_STAND','KB26x1_PP','KB26x1'],def:'DB10',cue:'Sit tall with your back against the chair. Press the weights straight up without arching, then lower to shoulder height.<br><br><strong>3-sec lowering:</strong> press up normally, then take a full 3 seconds to lower. Slow lowering builds strength without a heavier bell.<br><br><strong>Standing:</strong> same thing standing, feet hip-width, glutes and stomach tight. You lose the chair’s support, so it is harder.<br><br><strong>Push press (26 lb):</strong> stand with the bell at your shoulder. Bend your knees a few inches, then straighten them quickly and use that push to drive the bell overhead. Lower it slowly over 3 seconds. Your legs help it up, your shoulder controls it down. This is the bridge to pressing 26 lb with your arm alone.'},
  pullapart:{name:'Band pull-apart',works:'Upper back, posture',target:15,unit:'reps',harder:true,loads:['BAND','BAND_CLOSE','BAND_DOUBLE'],def:'BAND',cue:'Hold the band at shoulder height with straight arms. Pull it apart until it touches your chest, squeezing your shoulder blades together. Return slowly. Moving your hands closer or doubling the band makes it tighter.'},
  birddog:{name:'Bird dog',works:'Core, stability',target:8,unit:'reps',per:'side',harder:true,loads:['BW','BD_HOLD5','BD_DB'],def:'BW',cue:'On hands and knees, reach one arm forward and the opposite leg back. Hold two seconds without letting your hips tip, then switch.'},
- carry:{name:'Suitcase carry',works:'Core, grip, stability',target:30,unit:'sec',per:'side',fixedSets:2,loads:['KB15','KB18','KB26','KB35'],def:'KB18',cue:'Hold the bell in one hand at your side and walk tall without leaning toward it. Switch hands halfway.'},
+ carry:{name:'Suitcase carry',works:'Core, grip, stability',target:30,unit:'sec',per:'side',fixedSets:2,loads:['KB15','KB18','KB26','KB35','KB44'],def:'KB18',cue:'Hold the bell in one hand at your side and walk tall without leaning toward it. Switch hands halfway.'},
  sls:{name:'Single-leg stand',works:'Balance',target:30,unit:'sec',per:'side',fixedSets:2,harder:true,loads:['BAL_HOLD','BAL_FREE','BAL_EYES','BAL_PILLOW'],def:'BAL_HOLD',cue:'Stand near the counter and lift one foot a few inches. Keep your standing knee soft and your eyes on a spot ahead. Each level takes away a little support.'},
+ splitsquat:{name:'Split squat',works:'Legs, glutes, balance',target:10,unit:'reps',per:'leg',main:true,loads:['BW','DB10','KB26G','KB2_1518','KB35G','KB44G'],def:'BW',cue:'Stand in a long stride, one foot forward and the back heel lifted. Keep your weight on the front foot. Lower straight down until your back knee is just above the floor, then push up through the front heel. Do all reps on one leg, then switch. Hold the bells at your sides or one at your chest. Use a wall or chair for balance at first.'},
+ slbridge:{name:'Single-leg hip thrust',works:'Glutes, hamstrings',target:12,unit:'reps',per:'leg',loads:['BW','KB15','KB18','KB26','KB35','KB44'],def:'BW',cue:'Sit on the floor with your upper back against the edge of the couch, knees bent, feet flat. Lift one foot a few inches. Push through the other heel to raise your hips until your body is flat from shoulders to knee, squeeze your glutes for a second, then lower. Rest a bell on the working hip when you add weight.'},
+ sideplank:{name:'Side plank',works:'Core, hips',target:30,unit:'sec',per:'side',fixedSets:2,harder:true,loads:['SP_KNEE','SP_FULL','SP_LIFT'],def:'SP_KNEE',cue:'Lie on your side propped on your forearm, elbow under your shoulder. Lift your hips so your body makes a straight line from head to knees (or feet). Don’t let your hips sag. Hold, then switch sides.'},
+ swing:{name:'Kettlebell swing',works:'Glutes, hamstrings, power',target:15,unit:'reps',main:true,range:[10,15],loads:['KB15','KB18','KB26','KB35','KB44'],def:'KB18',cue:'Feet a little wider than your hips, bell a foot in front of you. Hinge at the hips, grab it with both hands and hike it back between your legs. Snap your hips forward to stand tall and let the bell float up to chest height; your arms just guide it, your hips do the work. Let it fall back between your legs and hinge again. Keep your back flat and don’t squat it up. Stop the set when the swing gets sloppy.'},
+ slrdl:{name:'Single-leg Romanian deadlift',works:'Hamstrings, glutes, balance',target:10,unit:'reps',per:'leg',main:true,loads:['BW','KB15','KB18','KB26','KB35','KB44'],def:'KB15',cue:'Hold the bell in the hand opposite your standing leg. With a soft knee, tip forward from the hip as your free leg reaches straight back, until your body is nearly level with the floor. Keep your hips square to the floor and your back flat, then stand up by squeezing the glute of your standing leg. Fingertips on a chair or wall are fine while you learn it.'},
+ revlunge:{name:'Reverse lunge',works:'Legs, glutes',target:10,unit:'reps',per:'leg',main:true,loads:['BW','DB10','KB26G','KB2_1518','KB35G','KB44G'],def:'DB10',cue:'Stand tall, then take a long step backward and lower until your back knee is just above the floor, with your front shin close to straight up and down. Push through your front heel to step back up. Alternate legs or do one side at a time. Hold the rail or a chair if you need it.'},
+ press2:{name:'Half-kneeling one-arm press',works:'Shoulders, arms, core',target:10,unit:'reps',per:'arm',main:true,loads:['DB10x1','KB15x1','KB18x1','KB18x1_SLOW','KB26x1_PP','KB26x1'],def:'KB15x1',cue:'Kneel on one knee on a cushion with the other foot flat in front. Hold the bell at your shoulder on the same side as the down knee. Squeeze your glutes and brace your stomach, then press straight up until your arm is beside your ear. Lower slowly over about 3 seconds. Don’t lean back. Switch sides and knees. <strong>Push press (26 lb):</strong> do this level standing: dip your knees, drive up with your legs to get the bell overhead, then lower it slowly over 3 seconds.'},
+ facepull:{name:'Band face pull + pull-apart',works:'Upper back, shoulders, posture',target:15,unit:'reps',harder:true,loads:['BAND','BAND_CLOSE','BAND_DOUBLE'],def:'BAND',cue:'Face pull: loop the band around a sturdy post or door handle at face height. Pull the ends toward your forehead, elbows high and wide, squeezing your shoulder blades. Return slowly. Then do the same reps of pull-aparts: band at shoulder height, straight arms, pull it apart to your chest.'},
  heeltoe:{name:'Heel-to-toe walk',works:'Balance',target:2,unit:'lengths',fixedSets:1,harder:true,loads:['HT_WALL','HT_FREE','HT_BACK','HT_UP'],def:'HT_WALL',cue:'Walk in a straight line down the hallway, setting each heel right in front of the other foot’s toes. Look ahead, not down. Log how many hallway lengths you did.'}
 };
 
@@ -224,6 +238,13 @@ const PLAN={
  B:{name:'Workout B',ex:['stepup','rdl','press','pullapart','birddog','carry'],bal:['heeltoe']},
  W:{name:'Walk + mobility'}
 };
+const PLAN2={
+ A:{name:'Workout A',sub:'Squat and push',ex:['squat','splitsquat','pushup','row','slbridge','sideplank','hang'],bal:[]},
+ B:{name:'Workout B',sub:'Hinge and pull',ex:['swing','slrdl','revlunge','press2','facepull','carry'],bal:[]},
+ W:{name:'Walk + mobility'}
+};
+/* Phase 2 main lifts: squat, split squat, push-up, row, swing, single-leg RDL, lunge, press */
+const MAIN2=['squat','splitsquat','pushup','row','swing','slrdl','revlunge','press2'];
 const WARM=['March in place, 1 min','Arm circles, 10 each way','Bodyweight squats, 10','Hip hinges, 10'];
 const CUES={
  'March in place, 1 min':'Lift your knees to a comfortable height and swing your arms. Start easy and pick up the pace.',
@@ -238,7 +259,7 @@ const CUES={
 };
 const cueHtml=t=>CUES[t]?`<details><summary>How to do it</summary><p class="small">${CUES[t]}</p></details>`:'';
 const MOB=['Cat-cow, 8 slow reps','Kneeling hip flexor stretch, 30 sec each side','Hamstring stretch on a step, 30 sec each side','Open-book rotation, 8 each side','Child’s pose, 30 sec'];
-const ALL_EX=[...PLAN.A.ex,...PLAN.A.bal,...PLAN.B.ex,...PLAN.B.bal];
+const ALL_EX=[...new Set([...PLAN.A.ex,...PLAN.A.bal,...PLAN.B.ex,...PLAN.B.bal,...PLAN2.A.ex,...PLAN2.B.ex])];
 
 /* ---------- dates ---------- */
 const pad=n=>String(n).padStart(2,'0');
@@ -259,29 +280,61 @@ function fresh(){
 let S;
 try{S=JSON.parse(localStorage.getItem(KEY))||JSON.parse(localStorage.getItem(KEY+'-safe'))||fresh()}catch(e){S=fresh()}
 if(!S.firstDay){S.firstDay=iso(today())}
-S.logs=S.logs||{};S.loads=S.loads||{};
+S.logs=S.logs||{};S.loads=S.loads||{};S.gear=S.gear||{};
 {const ks=Object.keys(S.logs).sort();if(ks.length&&ks[0]<S.firstDay)S.firstDay=ks[0];}
 const beforeStart=d=>d<parse(S.firstDay);
 function save(){try{const j=JSON.stringify(S);localStorage.setItem(KEY,j);if(Object.keys(S.logs||{}).length)localStorage.setItem(KEY+'-safe',j)}catch(e){}}
-let V={tab:'week',weekOffset:null,session:null,hist:null,histFrom:null};
+let V={tab:'week',weekOffset:null,session:null,hist:null,histFrom:null,phase:null};
 
 function weekNo(d){return Math.floor((monday(d)-parse(S.start))/(7*864e5))+1}
-function setsFor(id,wk){const e=EX[id];return e.fixedSets||(wk<=2?2:3)}
-function targetFor(id,wk){if(id==='hang')return Math.min(10+5*Math.max(wk-1,0),30);return EX[id].target}
+/* ---------- phases: weeks 1-12 are Phase 1, weeks 13-24 are Phase 2 ---------- */
+const phaseOf=wk=>wk>12?2:1;
+const pweek=wk=>wk>12?wk-12:wk;
+const planOf=wk=>phaseOf(wk)===2?PLAN2:PLAN;
+const phase2Start=()=>addDays(parse(S.start),84);
+function blockOf(wk){const p=Math.min(pweek(wk),12);
+  if(p===4||p===8)return {name:'Easy week',easy:true};
+  if(p===12)return {name:'Test and recover',test:true};
+  if(p<=3)return {name:'Learn the new moves',b:1};
+  if(p<=7)return {name:'Build strength',b:2};
+  return {name:'Heaviest weeks',b:3};}
+/* sets and rep range for an exercise in a given week */
+function scheme(id,wk){
+  const e=EX[id];
+  if(phaseOf(wk)===1){
+    const sets=e.fixedSets||(wk<=2?2:3);
+    const top=id==='hang'?Math.min(10+5*Math.max(wk-1,0),30):e.target;
+    return {sets,top,low:e.unit==='reps'?Math.round(top*2/3):top};
+  }
+  const bl=blockOf(wk),main=MAIN2.includes(id),light=bl.easy||bl.test;
+  if(e.unit!=='reps'){const base=e.fixedSets||2,t=id==='hang'?30:e.target;return {sets:light?Math.min(base,2):base,top:t,low:t}}
+  let low,top,sets;
+  if(e.range){[low,top]=e.range}
+  else if(main){const b=bl.b||(pweek(wk)===4?1:pweek(wk)===8?2:3);[low,top]=b===1?[8,10]:b===2?[6,10]:[6,8]}
+  else{low=10;top=12}
+  if(light)sets=2;else if(main)sets=bl.b===1?3:4;else sets=bl.b===1?2:3;
+  return {sets,top,low};
+}
+const isMain=(id,wk)=>phaseOf(wk)===2&&MAIN2.includes(id);
+function setsFor(id,wk){return scheme(id,wk).sets}
+function targetFor(id,wk){return scheme(id,wk).top}
 /* rep range: after moving up a level you start near the bottom and add reps until you reach the top */
-const lowFor=id=>Math.round(EX[id].target*2/3);
+const lowFor=(id,wk)=>scheme(id,wk).low;
 function goalFor(id,wk,load,date){
   const top=targetFor(id,wk);if(EX[id].unit!=='reps')return top;
   const h=history(id).filter(s=>s.load===load&&s.date<date);
-  if(!h.length)return lowFor(id);
+  if(!h.length)return lowFor(id,wk);
   const m=Math.min(...h[h.length-1].sets);
-  return Math.max(lowFor(id),Math.min(top,m>=top?top:m+1));
+  return Math.max(lowFor(id,wk),Math.min(top,m>=top?top:m+1));
 }
 function loadOf(id){const e=EX[id];const l=S.loads[id];return l&&GEAR[l]?l:e.def}
 const upWord=id=>EX[id].harder?'Make it harder':'Go heavier';
 const unitOf=e=>e.unit;
-function nextLoad(id,cur){const L=EX[id].loads,i=L.indexOf(cur);return i>=0&&i<L.length-1?L[i+1]:null}
-function prevLoad(id,cur){const L=EX[id].loads,i=L.indexOf(cur);return i>0?L[i-1]:null}
+/* levels you own the gear for: the 44 lb levels show once you add that bell in Setup */
+const availLoads=id=>EX[id].loads.filter(k=>S.gear.kb44||!k.startsWith('KB44'));
+const needs44=id=>!S.gear.kb44&&EX[id].loads.some(k=>k.startsWith('KB44'));
+function nextLoad(id,cur){const L=availLoads(id),i=L.indexOf(cur);return i>=0&&i<L.length-1?L[i+1]:null}
+function prevLoad(id,cur){const L=availLoads(id),i=L.indexOf(cur);return i>0?L[i-1]:null}
 
 /* planned type for a date: strength days alternate A/B continuously from start */
 function planFor(d){
@@ -297,10 +350,11 @@ function planFor(d){
 function minutesFor(type,wk){
   if(type==='W')return 30+5;
   let sec=5*60+5*60; // warm-up, cooldown
-  [...PLAN[type].ex,...PLAN[type].bal].forEach(id=>{const e=EX[id],n=setsFor(id,wk),t=targetFor(id,wk);
+  const P=planOf(wk);
+  [...P[type].ex,...P[type].bal].forEach(id=>{const e=EX[id],n=setsFor(id,wk),t=targetFor(id,wk);
     const per=e.unit==='sec'?t:e.unit==='lengths'?t*30:t*3;
     const work=per*(e.per?2:1);
-    sec+=30+n*work+(n-1)*60;});
+    sec+=30+n*work+(n-1)*(isMain(id,wk)?90:60);});
   return Math.round(sec/300)*5;
 }
 function logFor(d){return S.logs[iso(d)]}
@@ -322,7 +376,7 @@ function lastEntry(id){const h=history(id);return h.length?h[h.length-1]:null}
 /* ready to move up ("2-for-2"): the last TWO sessions were both at the current level
    and hit the top number on every set */
 const READY_AFTER=2;
-function hitAll(id,s){const tgt=id==='hang'?30:EX[id].target;return s.sets.length>=setsFor(id,s.wk)&&s.sets.every(r=>r>=tgt)}
+function hitAll(id,s){const tgt=phaseOf(s.wk)===1&&id==='hang'?30:targetFor(id,s.wk);return s.sets.length>=setsFor(id,s.wk)&&s.sets.every(r=>r>=tgt)}
 function ready(id){
   const h=history(id);if(h.length<READY_AFTER)return null;
   const recent=h.slice(-READY_AFTER),load=recent[recent.length-1].load;
@@ -345,7 +399,7 @@ function tabs(){
 
 function header(sub){
   const wk=weekNo(today());
-  const badge=wk<1?'Kickoff week':wk<=12?`Week ${wk} of 12`:`Week ${wk}`;
+  const badge=wk<1?'Kickoff week':wk<=12?`Week ${wk} of 12`:pweek(wk)<=12?`Phase 2 · Wk ${pweek(wk)}`:`Phase 2 · Wk ${pweek(wk)}`;
   return `<div class="top"><div><div class="eyebrow">${sub}</div><h1>Steady Strength</h1></div><span class="weekbadge">${badge}</span></div>`;
 }
 
@@ -360,7 +414,7 @@ function viewWeek(){
     const type=(l&&l.type)||p;
     const isToday=iso(d)===iso(t);
     let label='Rest',sub='Recover. A short walk is a bonus.';
-    if(type==='A'||type==='B'){label=PLAN[type].name;sub=`~${minutesFor(type,Math.max(weekNo(d),1))} min · `+PLAN[type].ex.map(x=>EX[x].name).slice(0,2).join(' · ')+' …'}
+    if(type==='A'||type==='B'){const dw=Math.max(weekNo(d),1),P=planOf(dw);label=P[type].name+(P[type].sub?' · '+P[type].sub:'');sub=`~${minutesFor(type,dw)} min · `+P[type].ex.map(x=>EX[x].name).slice(0,2).join(' · ')+' …'}
     if(type==='W'){label='Walk + mobility';sub='Optional · ~35 min · walk, then stretches'}
     let pill='';
     if(st==='done')pill='<span class="pill done">Done</span>';
@@ -373,7 +427,7 @@ function viewWeek(){
       <div class="what">${type?`<strong><span class="tag ${type}">${type}</span>${label}</strong>`:`<strong class="muted">${label}</strong>`}<span class="muted small">${sub}</span></div>
       ${pill}</button>`;
   }
-  const wkLabel=wk<1?'Kickoff · Week 1 starts '+fmt(parse(S.start)):`Week ${wk}${wk<=12?' of 12':''} · ${wk<=2?'2 sets each':'3 sets each'}`;
+  const wkLabel=wk<1?'Kickoff · Week 1 starts '+fmt(parse(S.start)):phaseOf(wk)===2?`Phase 2 · Week ${pweek(wk)}${pweek(wk)<=12?' of 12':''} · ${blockOf(wk).name}`:`Week ${wk} of 12 · ${wk<=2?'2 sets each':'3 sets each'}`+(wk===12?' · Phase 2 starts '+fmt(phase2Start()):'');
   const doneCount=[0,1,2,3,4,5,6].filter(i=>status(addDays(mon,i))==='done').length;
   return header('This week')+`
    <div class="weeknav"><button class="iconbtn" data-wk="-1" aria-label="Previous week">‹</button>
@@ -393,18 +447,19 @@ function exBlock(id,log,wk){
   const ent=(log.entries&&log.entries[id])||{};
   const load=ent.load||loadOf(id);
   const tgt=goalFor(id,wk,load,V.session);
-  const range=e.unit==='reps'?`${lowFor(id)}–${top}`:top;
+  const lo=lowFor(id,wk),range=e.unit==='reps'&&lo<top?`${lo}–${top}`:top;
   const up=ready(id);
   const suggest=up&&e.loads.indexOf(up)>e.loads.indexOf(load);
   const nx=nextLoad(id,load);
   const per=e.per?` each ${e.per}`:'';
   const sets=Array.from({length:n},(_,i)=>{const v=(ent.sets&&ent.sets[i])??'';
     return `<div class="set"><span>Set ${i+1}</span><input inputmode="numeric" pattern="[0-9]*" id="s-${id}-${i}" data-ex="${id}" data-set="${i}" value="${esc(v)}" placeholder="${tgt}" class="${v!==''?'filled':''}" aria-label="${e.name} set ${i+1} ${unitOf(e)}"></div>`}).join('');
-  const opts=`<select id="l-${id}" data-load="${id}" aria-label="${e.name} level">${e.loads.map(k=>`<option value="${k}" ${k===load?'selected':''}>${GEAR[k]}</option>`).join('')}</select>`;
+  const opts=`<select id="l-${id}" data-load="${id}" aria-label="${e.name} level">${[...new Set([...availLoads(id),load])].map(k=>`<option value="${k}" ${k===load?'selected':''}>${GEAR[k]}</option>`).join('')}</select>`;
   const upBtn=nx?`<button class="upbtn ${suggest?'hot':''}" data-up="${id}">${upWord(id)} ↑</button>`:`<button class="upbtn" disabled>Top level</button>`;
+  const need44=!nx&&needs44(id)?`<div class="small muted">Next level needs the 44 lb kettlebell. Turn it on in Setup once you have it.</div>`:'';
   const complete=Array.from({length:n},(_,i)=>ent.sets&&ent.sets[i]).every(v=>v!==undefined&&v!=='');
-  return `<div class="ex ${complete?'complete':''}"><div class="ex-head"><div><h3>${e.name}</h3><div class="muted small">${n} × ${range} ${unitOf(e)}${per} · ${e.works}</div>${e.unit==='reps'?`<div class="small"><strong>Today’s goal: ${tgt} reps</strong>${tgt<top?` <span class="muted">· add a rep each session until you reach ${top}</span>`:''}</div>`:''}</div>${suggest?`<span class="pill up">Ready</span>`:''}</div>
-    <div class="loadline">${opts}${upBtn}</div>
+  return `<div class="ex ${complete?'complete':''}"><div class="ex-head"><div><h3>${e.name}</h3><div class="muted small">${isMain(id,wk)?'<strong>Main lift</strong> · ':''}${n} × ${range} ${unitOf(e)}${per} · ${e.works}</div>${e.unit==='reps'?`<div class="small"><strong>Today’s goal: ${tgt} reps</strong>${tgt<top?` <span class="muted">· add a rep each session until you reach ${top}</span>`:''}</div>`:''}</div>${suggest?`<span class="pill up">Ready</span>`:''}</div>
+    <div class="loadline">${opts}${upBtn}</div>${need44}
     ${suggest?`<div class="small" style="color:var(--iron)">You hit every set two sessions in a row. Tap “${upWord(id)}” to move to: ${GEAR[up]}.</div>`:(nx&&streak(id)===1?`<div class="small muted">You hit every set last time. Do it once more at this level, then move up.</div>`:'')}
     <div class="sets">${sets}<button class="donebtn ${complete?'on':''}" data-fill="${id}" aria-pressed="${complete}">${complete?'Done ✓':'Done'}</button></div>
     <div class="row"><details><summary>How to do it</summary><p class="small">${e.cue}</p></details></div></div>`;
@@ -422,15 +477,16 @@ function viewSession(){
     body=`<div class="block"><h3>Walk</h3>${checklist('w',['Brisk walk, 30 min'],log)}</div>
       <div class="block"><h3>Mobility</h3>${checklist('m',MOB,log)}</div>`;
   }else{
-    const p=PLAN[type];
-    body=`<div class="block"><h3>Warm-up · 5 min</h3>${checklist('u',WARM,log)}</div>
-      <div class="block"><div class="spread" style="margin-bottom:10px"><h3>Strength</h3><span class="muted small">Rest about 60 sec between sets</span></div>${p.ex.map(id=>exBlock(id,log,wk)).join('')}</div>
-      <div class="block"><h3 style="margin-bottom:10px">Balance</h3>${p.bal.map(id=>exBlock(id,log,wk)).join('')}</div>
+    const p=planOf(wk)[type],bl=phaseOf(wk)===2?blockOf(wk):null;
+    const note=bl&&bl.easy?'<div class="note small"><strong>Easy week.</strong> Same weights, just 2 sets. Stop each set with reps to spare. This is when your body catches up and gets stronger.</div>':bl&&bl.test?'<div class="note small"><strong>Test week.</strong> On the first set of each main lift, do as many good reps as you can at your current weight and log them. Keep the rest light.</div>':'';
+    body=`${note}<div class="block"><h3>Warm-up · 5 min</h3>${checklist('u',WARM,log)}</div>
+      <div class="block"><div class="spread" style="margin-bottom:10px"><h3>Strength</h3><span class="muted small">${phaseOf(wk)===2?'Rest 90 sec on main lifts, 60 sec on the rest':'Rest about 60 sec between sets'}</span></div>${p.ex.map(id=>exBlock(id,log,wk)).join('')}</div>
+      ${p.bal.length?`<div class="block"><h3 style="margin-bottom:10px">Balance</h3>${p.bal.map(id=>exBlock(id,log,wk)).join('')}</div>`:''}
       <div class="block"><h3>Mobility cooldown</h3>${checklist('m',MOB,log)}</div>`;
   }
   return `<button class="back" data-back>‹ Back</button>
-   <div class="eyebrow">${d.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})}${weekNo(d)>=1?` · Week ${weekNo(d)}`:''} · About ${minutesFor(type,wk)} min</div>
-   <div class="spread" style="margin:6px 0 14px"><h1>${PLAN[type].name}</h1><div class="seg" role="group" aria-label="Session type">${seg}</div></div>
+   <div class="eyebrow">${d.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})}${weekNo(d)>=1?(phaseOf(wk)===2?` · Phase 2, week ${pweek(wk)}`:` · Week ${weekNo(d)}`):''} · About ${minutesFor(type,wk)} min</div>
+   <div class="spread" style="margin:6px 0 14px"><h1>${planOf(wk)[type].name}</h1><div class="seg" role="group" aria-label="Session type">${seg}</div></div>
    <div class="stack">${body}
    <button class="primary" data-finish>${log.done?'Saved · tap to update':'Finish session'}</button>
    ${S.logs[date]?'<button class="ghost" data-clear>Clear this day</button>':''}</div>`;
@@ -440,16 +496,26 @@ function planRow(id){
   const e=EX[id],cur=loadOf(id),up=ready(id),nx=nextLoad(id,cur),pv=prevLoad(id,cur);
   const suggest=up&&e.loads.indexOf(up)>e.loads.indexOf(cur);
   return `<div class="loadrow"><div><strong>${e.name}</strong><div class="muted small">${e.works} · now: ${GEAR[cur]}</div>
-    <div class="lvl-actions">${nx?`<button class="upbtn ${suggest?'hot':''}" data-lvl="${id}:1">${upWord(id)} ↑</button>`:`<button class="upbtn" disabled>Top level</button>`}${pv?`<button class="downbtn" data-lvl="${id}:-1">Ease back ↓</button>`:''}<button class="linkbtn" data-hist="${id}" style="align-self:center">History ›</button></div>
+    <div class="lvl-actions">${nx?`<button class="upbtn ${suggest?'hot':''}" data-lvl="${id}:1">${upWord(id)} ↑</button>`:`<button class="upbtn" disabled>Top level</button>`}${pv?`<button class="downbtn" data-lvl="${id}:-1">Ease back ↓</button>`:''}<button class="linkbtn" data-hist="${id}" style="align-self:center">History ›</button></div>${!nx&&needs44(id)?'<div class="small muted" style="margin-top:4px">Next level needs the 44 lb kettlebell (turn it on in Setup).</div>':''}
     <details style="margin-top:6px"><summary>How to do it</summary><p class="small">${e.cue}</p></details></div>${suggest?'<span class="pill up">Ready</span>':''}</div>`;
 }
 
+function phaseSeg(){const ph=V.phase||phaseOf(weekNo(today()));
+  return `<div class="seg" role="group" aria-label="Phase">${[1,2].map(n=>`<button data-phase="${n}" aria-pressed="${ph===n}">Phase ${n}</button>`).join('')}</div>`}
+function scheduleTable(){
+  const p2=phase2Start(),cur=pweek(weekNo(today())),inP2=phaseOf(weekNo(today()))===2;
+  const rows=[[1,3,'Learn the new moves','3 × 8–10','2 × 10–12'],[4,4,'Easy week','2 sets, same weights','2 sets'],[5,7,'Build strength','4 × 6–10','3 × 10–12'],[8,8,'Easy week','2 sets','2 sets'],[9,11,'Heaviest weeks','4 × 6–8','3 × 10–12'],[12,12,'Test and recover','Retest your best','Light']];
+  return `<div class="block" style="overflow-x:auto"><h3 style="margin-bottom:8px">Phase 2 schedule</h3><table class="sched"><thead><tr><th>Weeks</th><th>Dates</th><th>Focus</th><th>Main lifts</th><th>Others</th></tr></thead><tbody>${rows.map(([a,b,f,m,o])=>{const d1=addDays(p2,(a-1)*7),d2=addDays(p2,b*7-1);const now=inP2&&cur>=a&&cur<=b;
+    return `<tr class="${now?'now':''}"><td>${a===b?a:a+'–'+b}</td><td>${fmt(d1)} – ${fmt(d2)}</td><td>${f}</td><td>${m}</td><td>${o}</td></tr>`}).join('')}</tbody></table></div>`}
 function viewPlan(){
-  const card=k=>{const p=PLAN[k];return `<div class="block"><div class="spread"><h2><span class="tag ${k}">${k}</span>${p.name}</h2></div>
+  const ph=V.phase||phaseOf(weekNo(today())),P=ph===2?PLAN2:PLAN,refWk=ph===2?Math.max(13,weekNo(today())):Math.min(Math.max(weekNo(today()),3),12);
+  const card=k=>{const p=P[k];return `<div class="block"><div class="spread"><h2><span class="tag ${k}">${k}</span>${p.name}${p.sub?` <span class="muted" style="font-size:1rem">· ${p.sub}</span>`:''}</h2></div>
     ${p.ex.map(planRow).join('')}
-    <div class="eyebrow" style="margin-top:10px">Balance</div>${p.bal.map(planRow).join('')}</div>`};
-  return header('The plan')+`<div class="stack">
-    <div class="note small"><strong>How it works.</strong> Three strength days a week alternate Workout A and B. Weeks 1–2 use 2 sets, then 3 sets. Every exercise has levels. When you hit the top number on every set <strong>two sessions in a row</strong> with good form, it shows <strong>Ready</strong> and the button lights up. After moving up, the app sets today’s goal at the bottom of the rep range (for example 8 of 8–12) and raises it by one rep each session until you reach the top again. Tap <strong>Go heavier</strong> (or <strong>Make it harder</strong> for bodyweight and balance moves) to set your next workout at the next level.</div>
+    ${p.bal.length?`<div class="eyebrow" style="margin-top:10px">Balance</div>${p.bal.map(planRow).join('')}`:''}</div>`};
+  const intro=ph===2?`<div class="note small"><strong>Phase 2 · ${fmt(phase2Start())} – ${fmt(addDays(phase2Start(),83))}.</strong> Same Mon/Wed/Fri rhythm, alternating A and B. Fewer reps and more sets on the <strong>main lifts</strong>, one-leg and one-arm moves so your bells go further, and an easy week every 4th week. The 2-for-2 rule still decides when to go heavier. Rest about 90 seconds between sets of main lifts. Single-leg moves now cover your balance work.</div>${scheduleTable()}`
+  :`<div class="note small"><strong>How it works.</strong> Three strength days a week alternate Workout A and B. Weeks 1–2 use 2 sets, then 3 sets.`;
+  return header('The plan')+`<div class="stack"><div class="row">${phaseSeg()}</div>
+    ${intro}${ph===2?'':` Every exercise has levels. When you hit the top number on every set <strong>two sessions in a row</strong> with good form, it shows <strong>Ready</strong> and the button lights up. After moving up, the app sets today’s goal at the bottom of the rep range (for example 8 of 8–12) and raises it by one rep each session until you reach the top again. Tap <strong>Go heavier</strong> (or <strong>Make it harder</strong> for bodyweight and balance moves) to set your next workout at the next level.</div>`}
     ${card('A')}${card('B')}
     <div class="block"><h2><span class="tag W">W</span>Walk + mobility</h2><p class="muted small">Your days off from strength. Optional, never marked missed. Brisk 30-minute walk, then:</p>${MOB.map(m=>`<div class="loadrow"><div>${m}${cueHtml(m)}</div></div>`).join('')}</div>
     <div class="block"><h3>Warm-up before every strength day</h3>${WARM.map(m=>`<div class="loadrow"><div>${m}${cueHtml(m)}</div></div>`).join('')}</div>
@@ -457,9 +523,10 @@ function viewPlan(){
 }
 
 function viewProgress(){
-  const start=parse(S.start);
+  const ph=V.phase||phaseOf(weekNo(today()));
+  const start=ph===2?phase2Start():parse(S.start);
   let grid='<div class="wk"></div>'+['M','T','W','T','F','S','S'].map(x=>`<div class="hd">${x}</div>`).join('');
-  let done=0,planned=0,thisWk=weekNo(today());
+  let done=0,planned=0,thisWk=ph===2?weekNo(today())-12:weekNo(today());
   for(let w=0;w<12;w++){
     grid+=`<div class="wk">Wk ${w+1}</div>`;
     for(let i=0;i<7;i++){
@@ -478,10 +545,10 @@ function viewProgress(){
   const pct=planned?Math.round(done/planned*100):0;
   const rows=ALL_EX.map(id=>{const e=EX[id],h=history(id),cur=loadOf(id),up=ready(id);
     const suggest=up&&e.loads.indexOf(up)>e.loads.indexOf(cur);
-    const lvl=`Level ${e.loads.indexOf(cur)+1} of ${e.loads.length}`;
+    const AL=availLoads(id);const lvl=`Level ${AL.indexOf(cur)+1} of ${AL.length}`;
     const lastTxt=h.length?`${h.length} session${h.length>1?'s':''} · last ${fmt(parse(h[h.length-1].date))}`:'Not logged yet';
     return `<button class="loadrow" data-hist="${id}"><div><strong>${e.name}</strong><div class="muted small">${GEAR[cur]} · ${lvl}</div><div class="muted small">${lastTxt}</div></div><span class="row">${suggest?'<span class="pill up">Ready</span>':''}<span class="chev">›</span></span></button>`}).join('');
-  return header('12-week block')+`<div class="stack">
+  return header(`Phase ${ph} · 12-week block`)+`<div class="stack"><div class="row">${phaseSeg()}</div>
     <div class="stats"><div class="stat"><b>${done}</b><span class="muted small">strength sessions</span></div><div class="stat"><b>${pct}%</b><span class="muted small">of planned so far</span></div><div class="stat"><b>${Math.max(Math.min(thisWk,12),0)}</b><span class="muted small">week of 12</span></div></div>
     <div class="block" style="overflow-x:auto"><div class="grid">${grid}</div>
       <div class="row small muted" style="margin-top:10px"><span><span class="tag">A</span>A done</span><span><span class="tag B">B</span>B done</span><span>Dashed: planned</span></div></div>
@@ -491,13 +558,13 @@ function viewProgress(){
 
 function viewHistory(){
   const id=V.hist,e=EX[id],h=history(id),cur=loadOf(id),u=unitOf(e);
-  const lvlIdx=k=>{const i=e.loads.indexOf(k);return i<0?-1:i};
+  const AL=availLoads(id);const lvlIdx=k=>{const i=e.loads.indexOf(k);return i<0?-1:i};
   /* count per level and per rep pattern */
   const byLoad={};
   h.forEach(s=>{const b=byLoad[s.load]||(byLoad[s.load]={n:0,first:s.date,last:s.date,pat:{}});
     b.n++;b.last=s.date;const p=s.sets.join(' / ');b.pat[p]=(b.pat[p]||0)+1;});
   const extra=Object.keys(byLoad).filter(k=>lvlIdx(k)<0);
-  const ladder=[...e.loads,...extra].map((k,i)=>{const b=byLoad[k];
+  const ladder=[...AL,...extra.filter(k=>!AL.includes(k))].map((k,i)=>{const b=byLoad[k];
     const pats=b?Object.entries(b.pat).sort((a,c)=>c[1]-a[1]).map(([p,n])=>`<span>${p} ${u}</span><span>${n} time${n>1?"s":""}</span>`).join(''):'';
     return `<div><div class="rung ${k===cur?'now':''} ${b?'used':''}"><span class="dot"></span><div style="min-width:0"><b>${GEAR[k]||k}</b>${b?`<div class="muted small">${fmt(parse(b.first))}${b.first!==b.last?' – '+fmt(parse(b.last)):''}${k===cur?' · current':''}</div>`:k===cur?'<div class="muted small">current</div>':''}</div><span class="cnt">${b?`${b.n} session${b.n>1?'s':''}`:'—'}</span></div>
       ${pats?`<div class="pattern">${pats}</div>`:''}</div>`}).join('');
@@ -515,7 +582,7 @@ function viewHistory(){
     <div class="eyebrow">Weight history · ${e.works}</div>
     <h1 style="margin:6px 0 14px">${e.name}</h1>
     <div class="stack">
-      <div class="stats"><div class="stat"><b>${h.length}</b><span class="muted small">sessions logged</span></div><div class="stat"><b>${lvlIdx(cur)+1}<span class="muted" style="font-size:1rem">/${e.loads.length}</span></b><span class="muted small">current level</span></div><div class="stat"><b>${ups}</b><span class="muted small">times moved up</span></div></div>
+      <div class="stats"><div class="stat"><b>${h.length}</b><span class="muted small">sessions logged</span></div><div class="stat"><b>${AL.indexOf(cur)+1}<span class="muted" style="font-size:1rem">/${AL.length}</span></b><span class="muted small">current level</span></div><div class="stat"><b>${ups}</b><span class="muted small">times moved up</span></div></div>
       <div class="block"><h3 style="margin-bottom:8px">Levels</h3><p class="muted small" style="margin:0 0 10px">Lightest at the top. Under each level: the reps you logged per set, and how many sessions you did them.</p><div class="ladder">${ladder}</div></div>
       <div class="block"><h3 style="margin-bottom:4px">Every session</h3>${tl||'<p class="muted small">No sessions yet. Log this exercise in a workout and tap Finish session.</p>'}</div>
     </div>`;
@@ -525,8 +592,10 @@ let confirmReset=false,confirmRestore=false;
 function viewSetup(){
   const dayBtns=(arr,kind)=>[1,2,3,4,5,6,0].map(n=>`<button data-day="${kind}:${n}" aria-pressed="${arr.includes(n)}" aria-label="${DOW[n]}">${DOW[n].slice(0,2)}</button>`).join('');
   return header('Setup')+`<div class="stack">
-   <div class="block stack"><h3>Start date</h3><p class="muted small" style="margin:0">The day you began. Days before it show as not started. Week 1 of 12 begins ${fmt(parse(S.start))}.</p><input type="date" id="start" value="${S.firstDay}"></div>
+   <div class="block stack"><h3>Start date</h3><p class="muted small" style="margin:0">The day you began. Days before it show as not started. Week 1 of 12 begins ${fmt(parse(S.start))}. Phase 2 begins ${fmt(phase2Start())}.</p><input type="date" id="start" value="${S.firstDay}"></div>
    <div class="block stack"><h3>Strength days</h3><p class="muted small" style="margin:0">Pick 3, with a day off between them when you can. Every other day becomes an optional walk + mobility day.</p><div class="days">${dayBtns(S.strength,'s')}</div></div>
+   <div class="block stack"><h3>My equipment</h3><p class="muted small" style="margin:0">Pair of 10 lb dumbbells; 15, 18, 26 and 35 lb kettlebells; bands; hang bar.</p>
+     <div class="check"><input type="checkbox" id="g-kb44" data-gear="kb44" ${S.gear.kb44?'checked':''}><div class="txt"><label for="g-kb44">I have a 44 lb (20 kg) kettlebell</label><span class="muted small">Adds 44 lb levels to squats, rows, swings, deadlifts, lunges, hip thrusts and carries.</span></div></div></div>
    <div class="block stack"><h3>Back up your log</h3><p class="muted small" style="margin:0">Your log lives in this browser only. Copy this text somewhere safe (a note or email to yourself). Paste it back below to restore, or to move it to another device.</p>
      <textarea id="backup" readonly>${esc(JSON.stringify(S))}</textarea>
      <button class="ghost" data-copy>Copy backup</button>
@@ -557,6 +626,7 @@ document.addEventListener('click',e=>{
   if(b.dataset.wk!==undefined){const n=+b.dataset.wk;V.weekOffset=n===0?0:V.weekOffset+n;render();return}
   if(b.dataset.open){V.session=b.dataset.open;render();scrollTo(0,0);return}
   if('back' in b.dataset){V.session=null;render();return}
+  if(b.dataset.phase){V.phase=+b.dataset.phase;render();return}
   if(b.dataset.hist){V.histFrom=V.tab;V.hist=b.dataset.hist;render();scrollTo(0,0);return}
   if('histback' in b.dataset){V.hist=null;render();scrollTo(0,0);return}
   if(b.dataset.type){const l=ensureLog();l.type=b.dataset.type;save();render();return}
@@ -594,6 +664,7 @@ document.addEventListener('input',e=>{
 document.addEventListener('change',e=>{
   const t=e.target;
   if(t.dataset.item){const l=ensureLog();l.items[t.dataset.item]=t.checked;save()}
+  if(t.dataset.gear){S.gear[t.dataset.gear]=t.checked;save();toast(t.checked?'44 lb levels added':'44 lb levels hidden')}
   if(t.dataset.load){const ent=ensureEntry(t.dataset.load);ent.load=t.value;save();render()}
   if(t.id==='start'&&t.value){const d=parse(t.value);S.firstDay=iso(d);S.start=blockStart(d);save();render()}
 });
